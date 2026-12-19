@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.cashclone",
+  "appName": "CashClone",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
