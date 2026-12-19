@@ -1,3 +1,0 @@
-git add .
-git commit -m "Add Capacitor config and APK build workflow"
-git push origin main
