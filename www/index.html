@@ -1,1 +1,7 @@
 
+- name: Install dependencies and generate Android project
+  run: |
+    ls -la www
+    npm ci --no-audit --no-fund || npm install
+    npx cap add android
+    npx cap sync android --inline
