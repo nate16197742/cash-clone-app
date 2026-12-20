@@ -1,9 +1,7 @@
 name: Build Android APK
 
 on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
+  workflow_dispatch: # Lets you run this manually from the Actions tab
 
 jobs:
   build:
@@ -13,31 +11,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Set up Java (JDK 17)
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
+      # 👇 YOUR SNIPPET GOES HERE (aligned with the other "- name:" lines)
       - name: Install dependencies and generate Android project
         run: |
-          npm install
+          ls -la www
+          npm ci --no-audit --no-fund || npm install
           npx cap add android
-          npx cap sync android
+          npx cap sync android --inline
 
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: CashClone-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
