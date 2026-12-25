@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.velvet",
+  "appName": "Velvet",
+  "webDir": "www",
+  "server": {
+    "url": "https://YOUR-VELVET-URL.onrender.com"
+  }
+}

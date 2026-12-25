@@ -130,6 +130,30 @@ Velvet needs a public HTTPS server for the Android app, because the app opens th
 3. Confirm the service. Render creates the `velvet` web service with root directory `velvet`, a 1 GB disk mounted at `/data`, and `DATA_DIR=/data`. Render prompts for `CREATOR_SETUP_CODE`, `PUBLIC_URL`, `PAYMENTS_MODE` (default `demo`), and the Stripe and Baseten keys. Leave the keys empty to keep demo checkout and the demo AI writer.
 4. When the deploy is green, open `https://<service>.onrender.com/api/health`. It must return `{"ok":true,...}`.
 
+## Build the Velvet Android APK
+
+The Android app is a Capacitor shell in `velvet/mobile/`. It opens the hosted Velvet URL in a WebView, so the server must be deployed first.
+
+1. Set the hosted URL in one place: `server.url` in `velvet/mobile/capacitor.config.json` (for example `https://velvet.onrender.com`).
+2. Commit and push the change.
+3. Open the **Actions** tab, select **Build Android APK**, and choose **Run workflow**. The `build-velvet` job fails with a clear message while the URL is still the placeholder.
+4. Download the `velvet-debug-apk` artifact when the run finishes.
+
+Notes:
+
+- The APK is a debug build (`com.example.velvet`, app name `Velvet`). It is not signed for the Play Store.
+- The shell does not bundle the Velvet server. Login, payments, and AI need the hosted URL to be reachable.
+- To build locally, install Node.js, Java 17, and the Android SDK, then run in `velvet/mobile/`:
+
+```bash
+npm install
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+The APK is written to `velvet/mobile/android/app/build/outputs/apk/debug/app-debug.apk`.
+
 Notes:
 
 - **Disk and plan:** the Blueprint uses the paid `starter` plan because Render persistent disks need a paid web service. Disk storage costs $0.25 per GB per month. On the free plan, the disk is not allowed and `data/db.json` is wiped on every restart and deploy (accounts, orders, and posts would be lost).
@@ -188,6 +212,10 @@ velvet/
     icon.svg                App icon
     assets/                 Generated JPEG images for avatar, cover, and posts
   data/db.json              Created at runtime; not committed
+  mobile/                   Capacitor Android shell
+    capacitor.config.json   Hosted Velvet URL (server.url)
+    package.json            Capacitor dependencies and android scripts
+    www/index.html          Offline fallback page
 render.yaml                 Render Blueprint at the repo root (Velvet web service + disk)
 ```
 

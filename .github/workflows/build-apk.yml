@@ -52,3 +52,63 @@ jobs:
           name: cashclone-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+  build-velvet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Check Velvet URL
+        working-directory: velvet/mobile
+        run: |
+          node -e "
+            const config = require('./capacitor.config.json');
+            const url = (config.server && config.server.url) || '';
+            if (!/^https:\/\/[^/]+/.test(url) || /YOUR-VELVET-URL/.test(url)) {
+              console.error('Set server.url in velvet/mobile/capacitor.config.json to your hosted Velvet URL, for example https://velvet.onrender.com, before building.');
+              process.exit(1);
+            }
+            console.log('Velvet URL:', url);
+          "
+
+      - name: Install dependencies
+        working-directory: velvet/mobile
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Generate Android project and sync web assets
+        working-directory: velvet/mobile
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Build Velvet debug APK
+        working-directory: velvet/mobile/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Velvet APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: velvet-debug-apk
+          path: velvet/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

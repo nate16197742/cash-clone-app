@@ -54,3 +54,7 @@ Velvet runs on a zero-dependency Node server. Its demo checkout and demo AI writ
 cd velvet
 npm start
 ```
+
+### Velvet Android APK
+
+The same workflow (`.github/workflows/build-apk.yml`) has a second job that builds `velvet-debug-apk`. The APK is a Capacitor shell in `velvet/mobile/` that opens the hosted Velvet URL. Set `server.url` in `velvet/mobile/capacitor.config.json` first, then run the workflow. Deploy the Velvet server with the Render Blueprint in `render.yaml`. See the [Velvet README](velvet/README.md#deploy-for-the-android-app-render) for steps.
