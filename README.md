@@ -43,3 +43,14 @@ cd android && ./gradlew assembleDebug
 ```
 
 The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Velvet creator app
+
+This repository also contains **Velvet** in [`velvet/`](velvet/README.md): a creator storefront and studio with memberships, paid posts, tips, card and crypto checkout, a creator dashboard, and an AI writing studio.
+
+Velvet runs on a zero-dependency Node server. Its demo checkout and demo AI writer work without keys. See the [Velvet README](velvet/README.md) for run steps, Stripe card + crypto setup, Baseten AI setup, and limitations.
+
+```bash
+cd velvet
+npm start
+```

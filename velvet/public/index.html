@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#100810">
+  <meta name="description" content="Velvet is a creator storefront and studio for memberships, paid posts, tips, card and crypto checkout, and AI writing tools.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Velvet">
+  <title>Velvet · Creator storefront &amp; studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Inline icons keep the app fast and self-contained. -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 17v-5M12.5 17V8M17 17v-8"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="m14.5 5.5 4 4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 16 .7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16Z"/><path d="m5 3 .5 1.3L6.8 5l-1.3.5L5 6.8l-.5-1.3L3.2 5l1.3-.7L5 3Z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="3" y="7.5" width="18" height="12" rx="3"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-verified" viewBox="0 0 24 24"><path d="m12 2.8 2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1-2.4 1.8-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1L12 2.8Z"/><path d="m8.8 12 2.1 2.1 4.3-4.3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5"/><path d="M5.5 10.5V17M10 10.5V17M14 10.5V17M18.5 10.5V17"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M18 14.4a6 6 0 0 1 3.2 5.1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.6A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.7c0 6-8.5 10.9-8.5 10.9Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3a4.2 4.2 0 1 0 0 5.4"/><path d="M12 7v2M12 15v2"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-4 0-5-2-4-3.5S11 4 12 8Zm0 0c4 0 5-2 4-3.5S13 4 12 8Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M16 17H7V8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <main id="screens" class="screens">
+      <section id="screen-home" class="screen is-active" data-screen="home" aria-label="Velvet storefront" hidden>
+        <div id="storefront">
+          <div class="app-loading">
+            <span class="loading-mark" aria-hidden="true">V</span>
+            <p>Opening Velvet&hellip;</p>
+          </div>
+        </div>
+      </section>
+      <section id="screen-studio" class="screen" data-screen="studio" aria-label="Creator studio" hidden>
+        <div id="studio"></div>
+      </section>
+      <section id="screen-create" class="screen" data-screen="create" aria-label="Create a post" hidden>
+        <div id="create"></div>
+      </section>
+      <section id="screen-ai" class="screen" data-screen="ai" aria-label="Velvet AI" hidden>
+        <div id="ai"></div>
+      </section>
+      <section id="screen-wallet" class="screen" data-screen="wallet" aria-label="Wallet" hidden>
+        <div id="wallet"></div>
+      </section>
+      <section id="screen-account" class="screen" data-screen="account" aria-label="Account" hidden>
+        <div id="account"></div>
+      </section>
+    </main>
+
+    <nav id="tabbar" class="tabbar" aria-label="Primary">
+      <button class="tab is-active" type="button" data-go="home" aria-current="page">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
+        <span>Storefront</span>
+      </button>
+      <button class="tab" type="button" data-go="studio" data-role="creator">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+        <span>Studio</span>
+      </button>
+      <button class="tab" type="button" data-go="create" data-role="creator">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+        <span>Create</span>
+      </button>
+      <button class="tab" type="button" data-go="ai" data-role="creator">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        <span>AI</span>
+      </button>
+      <button class="tab" type="button" data-go="wallet" data-role="creator">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+        <span>Wallet</span>
+      </button>
+      <button class="tab" type="button" data-go="account" data-role="fan">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <h2 id="sheet-title"></h2>
+        <button id="sheet-close" class="icon-btn" type="button" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div id="sheet-body" class="sheet-body"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Velvet needs JavaScript to run. Turn it on and reload this page.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

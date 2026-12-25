@@ -1,0 +1,19 @@
+{
+  "name": "Velvet · Creator storefront & studio",
+  "short_name": "Velvet",
+  "description": "A creator storefront and studio for memberships, paid posts, tips, card and crypto checkout, and AI writing tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100810",
+  "theme_color": "#100810",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

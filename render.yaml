@@ -1,0 +1,38 @@
+# Render Blueprint for Velvet.
+# Use it from the Render dashboard: New + -> Blueprint -> pick this repo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: velvet
+    runtime: node
+    plan: starter
+    rootDir: velvet
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      # Render sets RENDER_EXTERNAL_URL. Set PUBLIC_URL only for a custom domain.
+      - key: PUBLIC_URL
+        sync: false
+      # Where data/db.json is stored. /data is the mounted disk below.
+      - key: DATA_DIR
+        value: /data
+      # Blueprint prompts for this value at creation. Leave empty to allow any first creator sign-up.
+      - key: CREATOR_SETUP_CODE
+        sync: false
+      # Start in demo mode. Change to live in the dashboard after you add Stripe keys.
+      - key: PAYMENTS_MODE
+        value: demo
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: BASETEN_API_KEY
+        sync: false
+    disk:
+      name: velvet-data
+      mountPath: /data
+      sizeGB: 1

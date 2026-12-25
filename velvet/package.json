@@ -1,0 +1,13 @@
+{
+  "name": "velvet-creator-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velvet - creator storefront, studio, card and crypto checkout, and AI writing tools.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
