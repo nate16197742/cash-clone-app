@@ -2,6 +2,13 @@
   "name": "cash-clone",
   "version": "1.0.0",
   "private": true,
+  "description": "CashClone - a local demo wallet built with Capacitor",
+  "scripts": {
+    "serve": "python3 -m http.server 3000 --directory www",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:build": "cd android && ./gradlew assembleDebug"
+  },
   "dependencies": {
     "@capacitor/android": "^6.1.0",
     "@capacitor/cli": "^6.1.0",
