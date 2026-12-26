@@ -1921,7 +1921,9 @@
     try {
       const response = await api('/api/checkout', { method: 'POST', body: JSON.stringify(payload) });
       if (response.mode === 'redirect' && response.url) {
-        window.location.assign(response.url);
+        /* The Android shell lets Stripe open inside the app. Remove our back
+           listener first so the back button uses WebView history on Stripe. */
+        releaseNativeBack().then(function () { window.location.assign(response.url); });
         return;
       }
       co.orderId = response.orderId;
@@ -1983,6 +1985,59 @@
       const order = state.orders.find(function (item) { return item.id === orderId; });
       if (order && order.status === 'paid') openSheet('receipt', { orderId: order.id });
       else showToast('Payment is still pending. This page updates when the payment clears.');
+    }
+  }
+
+  /* ---------- Android shell (Capacitor WebView) ---------- */
+
+  function nativeAppPlugin() {
+    try {
+      const app = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      return app && typeof app.addListener === 'function' && typeof app.exitApp === 'function' ? app : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  let nativeBackHandle = null;
+
+  function attachNativeBack() {
+    const app = nativeAppPlugin();
+    if (!app || nativeBackHandle) return;
+    try {
+      nativeBackHandle = app.addListener('backButton', handleNativeBack);
+    } catch (error) {
+      nativeBackHandle = null;
+    }
+  }
+
+  function releaseNativeBack() {
+    const handle = nativeBackHandle;
+    nativeBackHandle = null;
+    if (!handle) return Promise.resolve();
+    try {
+      return Promise.resolve(handle.remove()).catch(function () { /* ignore */ });
+    } catch (error) {
+      return Promise.resolve();
+    }
+  }
+
+  function handleNativeBack() {
+    if (ui.activeSheet) {
+      closeSheet();
+      return;
+    }
+    if (ui.screen !== 'home') {
+      setScreen('home');
+      return;
+    }
+    const app = nativeAppPlugin();
+    if (!app) return;
+    try {
+      const result = app.exitApp();
+      if (result && typeof result.catch === 'function') result.catch(function () { /* ignore */ });
+    } catch (error) {
+      /* ignore */
     }
   }
 
@@ -2334,6 +2389,13 @@
 
   /* ---------- Start ---------- */
 
+  attachNativeBack();
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) attachNativeBack();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') attachNativeBack();
+  });
   setScreen('home');
   loadState(true);
 })();

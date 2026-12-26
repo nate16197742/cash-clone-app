@@ -143,6 +143,9 @@ Notes:
 
 - The APK is a debug build (`com.example.velvet`, app name `Velvet`). It is not signed for the Play Store.
 - The shell does not bundle the Velvet server. Login, payments, and AI need the hosted URL to be reachable.
+- Stripe Checkout opens inside the app. `server.allowNavigation` in `capacitor.config.json` lets `checkout.stripe.com` and `*.stripe.com` load in the WebView, so the login cookie is shared and Stripe's return URL lands back in the app. Other external links open in the phone browser.
+- The login cookie is `HttpOnly`, `SameSite=Lax`, and `Secure` over HTTPS. The Android WebView stores it, so sign-in lasts 30 days.
+- The Android back button closes an open sheet, then goes to the storefront, then closes the app. On a Stripe page it goes back in WebView history.
 - To build locally, install Node.js, Java 17, and the Android SDK, then run in `velvet/mobile/`:
 
 ```bash

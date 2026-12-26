@@ -3,6 +3,7 @@
   "appName": "Velvet",
   "webDir": "www",
   "server": {
-    "url": "https://YOUR-VELVET-URL.onrender.com"
+    "url": "https://YOUR-VELVET-URL.onrender.com",
+    "allowNavigation": ["checkout.stripe.com", "*.stripe.com"]
   }
 }
